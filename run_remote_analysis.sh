@@ -93,10 +93,11 @@ echo ""
 echo "Testing SSH connectivity to OM servers..."
 SERVERS=$(python3 -c "import json; data=json.load(open('$CONFIG_FILE')); print(' '.join([om['server'] for om in data['oms']]))")
 SSH_USER=$(python3 -c "import json; print(json.load(open('$CONFIG_FILE')).get('ssh_user', 'root'))")
+SSH_KEY_PATH=$(python3 -c "import json; import os; key_path=json.load(open('$CONFIG_FILE')).get('ssh_key_path', '~/.ssh/id_rsa'); print(os.path.expanduser(key_path))")
 
 for server in $SERVERS; do
     echo -n "  Testing $server... "
-    ssh -o ConnectTimeout=5 -o BatchMode=yes $SSH_USER@$server exit 2>/dev/null
+    ssh -o ConnectTimeout=5 -o BatchMode=yes -i "$SSH_KEY_PATH" $SSH_USER@$server exit 2>/dev/null
     if [ $? -eq 0 ]; then
         echo "✓ OK"
     else
