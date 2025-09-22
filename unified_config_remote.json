@@ -2,7 +2,7 @@
   "time_window_minutes": 1,
   "results_directory": "./analysis_results",
   "ssh_user": "root",
-  "ssh_key_path": "/root/.ssh/id_rsa.pub",
+  "ssh_key_path": "~/.ssh/id_rsa",
   "oms": [
     {
       "name": "OM1",

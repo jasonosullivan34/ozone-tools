@@ -96,7 +96,7 @@ class RemoteLogProcessor:
     
     def __init__(self, ssh_user: str = None, ssh_key_path: str = None):
         self.ssh_user = ssh_user or os.environ.get('USER')
-        self.ssh_key_path = ssh_key_path or os.path.expanduser('~/.ssh/id_rsa')
+        self.ssh_key_path = os.path.expanduser(ssh_key_path or '~/.ssh/id_rsa')
         logger.info(f"RemoteLogProcessor initialized - User: {self.ssh_user}, Key: {self.ssh_key_path}")
         
         # Check if remote_om_analyzer.py exists
